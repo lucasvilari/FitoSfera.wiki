@@ -1,7 +1,7 @@
 ## 1. Preparação do ambiente de trabalho
 
 Pré-requisitos:
-https://github.com/ES2-UFPI/FitoSfera/wiki/_new
+https://github.com/lucasvilari/FitoSfera/wiki/_new
 - **Node.js 20 ou superior** — confira com `node -v`.
 - **Editor de código** (utilizado: VS Code).
 - **Celular Android com o app Expo Go** instalado (Play Store), na **mesma rede Wi-Fi** do

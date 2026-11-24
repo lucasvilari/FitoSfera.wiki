@@ -47,7 +47,7 @@ O app **não pede conta, login nem internet**. A única comunicação externa é
 
 É o jeito mais rápido, e é a versão entregue.
 
-1. Abra a página da [release v1.0.0](https://github.com/ES2-UFPI/FitoSfera/releases/tag/v1.0.0).
+1. Abra a página da [release v1.0.0](https://github.com/lucasvilari/FitoSfera/releases/tag/v1.0.0).
 2. Em **Assets**, baixe o arquivo `.apk` pelo navegador do celular.
 3. Abra o arquivo e permita a instalação de **fontes desconhecidas** quando o Android pedir.
 4. Abra o **FitoSfera**. Na primeira vez, o app pede permissão para **notificações**. Aceite, para receber os
@@ -60,7 +60,7 @@ Sem sensor pareado, tudo funciona (cadastro, jardins, regas, colheitas, catálog
 ### 1.3 Caminho B: replicar a partir do código
 
 ```bash
-git clone https://github.com/ES2-UFPI/FitoSfera.git
+git clone https://github.com/lucasvilari/FitoSfera.git
 cd FitoSfera
 git checkout v1.0.0      # tag da release v1.0 (ou fique na branch main)
 npm ci                   # instala as dependências exatas do package-lock.json
@@ -111,7 +111,7 @@ O APK sai em `android/app/build/outputs/apk/release/app-release.apk`. Copie-o pa
 | Protoboard, jumpers macho-macho e carregador USB de 5 V / 1 A | Montagem e alimentação |
 
 A ligação fio a fio está em
-[`firmware/intrucoes_montagem.md`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/firmware/intrucoes_montagem.md).
+[`firmware/intrucoes_montagem.md`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/firmware/intrucoes_montagem.md).
 Alimente o sensor por um **carregador de tomada**. Power banks costumam se desligar sozinhos com o consumo baixo
 do ESP32 (de 40 a 50 mA).
 
@@ -204,7 +204,7 @@ Tocar numa notificação abre direto o detalhe da planta citada.
 
 O app segue a **arquitetura hexagonal (portas e adaptadores)** em camadas: `dominio` → `aplicacao` →
 `infraestrutura` / `apresentacao`, com uma **raiz de composição** (`composicao`). O teste
-[`arquitetura.test.ts`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/testes/unidade/arquitetura.test.ts) faz o
+[`arquitetura.test.ts`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/testes/unidade/arquitetura.test.ts) faz o
 CI falhar se o domínio importar Expo, React Native, BLE ou AsyncStorage, ou se a aplicação ou a apresentação
 importarem a infraestrutura.
 
@@ -229,23 +229,23 @@ desenvolvimento), com um sensor simulado e sem sensor nenhum, sem que as regras 
 em uso.
 
 **Solução:** o domínio declara a **porta**
-[`SensorDeAmbiente`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/dominio/portas/SensorDeAmbiente.ts#L11)
+[`SensorDeAmbiente`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/dominio/portas/SensorDeAmbiente.ts#L11)
 e cada fonte de dados é um **adaptador** que a implementa:
 
-- [`SensorBluetooth`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/infraestrutura/sensores/SensorBluetooth.ts#L69)
+- [`SensorBluetooth`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/infraestrutura/sensores/SensorBluetooth.ts#L69)
   traduz o protocolo BLE do firmware (pacotes de 19 bytes em base64) para `Leitura`;
-- [`SensorSimulado`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/infraestrutura/sensores/SensorSimulado.ts#L51)
+- [`SensorSimulado`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/infraestrutura/sensores/SensorSimulado.ts#L51)
   gera as leituras localmente;
-- [`SensorIndisponivel`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/infraestrutura/sensores/SensorIndisponivel.ts#L9)
+- [`SensorIndisponivel`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/infraestrutura/sensores/SensorIndisponivel.ts#L9)
   nunca tem leitura.
 
 A própria biblioteca BLE também fica atrás de um adaptador: a interface
-[`ClienteBle`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/infraestrutura/sensores/ClienteBle.ts#L49)
+[`ClienteBle`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/infraestrutura/sensores/ClienteBle.ts#L49)
 descreve só o que o sensor precisa, e
-[`ClienteBlePlx`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/infraestrutura/sensores/ClienteBlePlx.ts#L29)
+[`ClienteBlePlx`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/infraestrutura/sensores/ClienteBlePlx.ts#L29)
 é o **único arquivo** do projeto que importa a `react-native-ble-plx`. Os erros dela viram `FalhaBle`, sem o
 vocabulário da biblioteca
-([`ClassificadorDeErroBle.ts`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/infraestrutura/sensores/ClassificadorDeErroBle.ts)).
+([`ClassificadorDeErroBle.ts`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/infraestrutura/sensores/ClassificadorDeErroBle.ts)).
 O mesmo arranjo aparece no `Notificador` (`NotificadorExpo`) e nos repositórios.
 
 ```ts
@@ -285,11 +285,11 @@ export function escolherSensor(variavel, relogio, emDesenvolvimento = false, cri
 ```
 
 Fábricas no código:
-[`escolherSensor`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/composicao/escolherSensor.ts),
-[`escolherNotificador`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/composicao/escolherNotificador.ts)
+[`escolherSensor`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/composicao/escolherSensor.ts),
+[`escolherNotificador`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/composicao/escolherNotificador.ts)
 (`NotificadorExpo` no Android, `NotificadorInativo` no resto),
-[`escolherToquesNaNotificacao`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/composicao/escolherToquesNaNotificacao.ts)
-e [`criarSensorBluetooth`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/composicao/criarSensorBluetooth.ts#L17),
+[`escolherToquesNaNotificacao`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/composicao/escolherToquesNaNotificacao.ts)
+e [`criarSensorBluetooth`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/composicao/criarSensorBluetooth.ts#L17),
 que só carrega a biblioteca BLE (`require` sob demanda) quando o módulo nativo existe. Por isso o Expo Go, a web e
 os testes nunca a importam. As fábricas são testadas em `testes/unidade/criarSensorBluetooth.test.ts` e
 `sensores.test.ts`.
@@ -321,13 +321,13 @@ protocolo BLE nem nos repositórios, e sem que quem usa perceba a diferença.
 
 **Solução:** classes que implementam a **mesma interface** do objeto que envolvem:
 
-- [`SensorComCache`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/infraestrutura/sensores/SensorComCache.ts#L8)
+- [`SensorComCache`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/infraestrutura/sensores/SensorComCache.ts#L8)
   implementa `SensorDeAmbiente` e envolve outro `SensorDeAmbiente`. Cada leitura recebida é guardada no cache do
   jardim e tem a luz contabilizada. Se o sensor falha, ele devolve a **última leitura salva**: é isso que faz o app
   abrir com dados mesmo longe do sensor. Quem aplica o decorador é o
-  [`FontesDosJardins`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/infraestrutura/sensores/FontesDosJardins.ts#L30)
+  [`FontesDosJardins`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/infraestrutura/sensores/FontesDosJardins.ts#L30)
   (`new SensorComCache(sensor, this.leituras, idJardim, this.luz)`).
-- [`ArmazenamentoComMigracao`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/infraestrutura/persistencia/ArmazenamentoComMigracao.ts#L9)
+- [`ArmazenamentoComMigracao`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/infraestrutura/persistencia/ArmazenamentoComMigracao.ts#L9)
   implementa `ArmazenamentoChaveValor` e envolve o AsyncStorage. Antes do primeiro `getItem`/`setItem`, ele roda
   as migrações de dados **uma única vez**. Os repositórios nem sabem que a migração existe.
 
@@ -343,11 +343,11 @@ const armazenamento = new ArmazenamentoComMigracao(AsyncStorage, new MigradorDoA
 
 **Solução:** implementações que respeitam a interface mas não fazem nada, com um comportamento neutro e seguro:
 
-- [`SensorIndisponivel`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/infraestrutura/sensores/SensorIndisponivel.ts):
+- [`SensorIndisponivel`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/infraestrutura/sensores/SensorIndisponivel.ts):
   nunca tem leitura, e as plantas ficam "sem dados". O app **nunca finge** ter leituras;
-- [`NotificadorInativo`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/infraestrutura/notificacoes/NotificadorInativo.ts):
+- [`NotificadorInativo`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/infraestrutura/notificacoes/NotificadorInativo.ts):
   nunca obtém permissão, então o caso de uso de avisos para antes de avaliar;
-- [`ToquesInativos`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/infraestrutura/notificacoes/ToquesInativos.ts):
+- [`ToquesInativos`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/infraestrutura/notificacoes/ToquesInativos.ts):
   não há toques em notificação para tratar.
 
 ### 2.6 Observer
@@ -363,8 +363,8 @@ observarConexao(aoMudar: (conexao: ConexaoDoSensor) => void): CancelarObservacao
 ```
 
 Os casos de uso
-[`ObterLeituraAtual.observar`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/aplicacao/casos-de-uso/ObterLeituraAtual.ts#L14)
-e [`AcompanharConexaoDoSensor`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/aplicacao/casos-de-uso/AcompanharConexaoDoSensor.ts)
+[`ObterLeituraAtual.observar`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/aplicacao/casos-de-uso/ObterLeituraAtual.ts#L14)
+e [`AcompanharConexaoDoSensor`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/aplicacao/casos-de-uso/AcompanharConexaoDoSensor.ts)
 repassam a assinatura ao sensor **do jardim** em uso. As telas assinam ao abrir e cancelam ao sair. O indicador de
 conexão muda na hora, sem polling. O `SensorComCache` só repassa uma leitura observada depois de contabilizar a
 luz dela, para o cartão "Luz de hoje" nunca mostrar um total atrasado.
@@ -376,15 +376,15 @@ os usa.
 
 **Solução:**
 
-- A porta [`EstimadorDeColheita`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/dominio/portas/EstimadorDeColheita.ts#L21)
+- A porta [`EstimadorDeColheita`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/dominio/portas/EstimadorDeColheita.ts#L21)
   define *como estimar a próxima colheita*. A estratégia em uso,
-  [`EstimadorDeColheitaPorCondicoes`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/dominio/regras/EstimadorDeColheitaPorCondicoes.ts#L14),
+  [`EstimadorDeColheitaPorCondicoes`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/dominio/regras/EstimadorDeColheitaPorCondicoes.ts#L14),
   ajusta o ciclo médio da espécie pelo tempo fora da faixa ideal. Ela é escolhida no container e pode ser trocada
   por outro modelo sem alterar a tela.
-- A porta [`Relogio`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/dominio/portas/Relogio.ts) tem a
+- A porta [`Relogio`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/dominio/portas/Relogio.ts) tem a
   estratégia real
-  ([`RelogioDoSistema`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/infraestrutura/tempo/RelogioDoSistema.ts))
-  e a de teste ([`RelogioParado`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/testes/apoio/fakes.ts#L410)).
+  ([`RelogioDoSistema`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/infraestrutura/tempo/RelogioDoSistema.ts))
+  e a de teste ([`RelogioParado`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/testes/apoio/fakes.ts#L410)).
   Por isso regras que dependem da hora (meia-noite, dia/noite, janela de avisos) são testadas de forma
   determinística.
 
@@ -394,8 +394,8 @@ os usa.
 refeita se o app fechar no meio, sem apagar o jardim de quem já instalou o app.
 
 **Solução:** cada migração é um objeto com `paraVersao` e `aplicar()`
-([`migracoes.ts`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/infraestrutura/persistencia/migracoes.ts)).
-O [`MigradorDoArmazenamento`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/infraestrutura/persistencia/MigradorDoArmazenamento.ts#L26)
+([`migracoes.ts`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/infraestrutura/persistencia/migracoes.ts)).
+O [`MigradorDoArmazenamento`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/infraestrutura/persistencia/MigradorDoArmazenamento.ts#L26)
 executa, em sequência, só os comandos posteriores à versão gravada:
 
 ```ts
@@ -409,7 +409,7 @@ export const MIGRACOES: readonly Migracao[] = [
 
 ### 2.9 Facade
 
-[`AvaliadorDoJardim`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/aplicacao/casos-de-uso/AvaliadorDoJardim.ts#L11)
+[`AvaliadorDoJardim`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/aplicacao/casos-de-uso/AvaliadorDoJardim.ts#L11)
 esconde atrás de duas operações (`lerSensor` e `avaliar`) a orquestração entre o sensor do jardim, o catálogo, o
 relógio e a regra de status. A lista do jardim (`ListarJardimVirtual`) e o detalhe (`ObterPlantaDoJardim`) usam a
 mesma fachada, e por isso uma planta **nunca mostra um status diferente** na estante e no detalhe.
@@ -417,16 +417,16 @@ mesma fachada, e por isso uma planta **nunca mostra um status diferente** na est
 ### 2.10 Repository + Data Mapper
 
 - **Repository:** o domínio declara coleções como
-  [`RepositorioDePlantas`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/dominio/portas/RepositorioDePlantas.ts),
+  [`RepositorioDePlantas`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/dominio/portas/RepositorioDePlantas.ts),
   `RepositorioDeRegas`, `RepositorioDeColheitas` e `RepositorioDeJardins`. As implementações
   `*AsyncStorage` (ex.:
-  [`RepositorioDePlantasAsyncStorage`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/infraestrutura/persistencia/RepositorioDePlantasAsyncStorage.ts#L10))
+  [`RepositorioDePlantasAsyncStorage`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/infraestrutura/persistencia/RepositorioDePlantasAsyncStorage.ts#L10))
   escondem as chaves, que ficam todas em `chaves.ts`, e o JSON. O catálogo de espécies segue a mesma ideia
   (`RepositorioDeEspeciesLocal`, que lê um JSON embutido).
-- **Data Mapper:** [`MapeadorDePlanta`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/infraestrutura/persistencia/MapeadorDePlanta.ts)
+- **Data Mapper:** [`MapeadorDePlanta`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/infraestrutura/persistencia/MapeadorDePlanta.ts)
   converte `Planta` ⇄ `RegistroDePlanta` (`paraRegistro` / `deRegistro`, que recusa registros corrompidos sem
   quebrar o app), e o
-  [`DecodificadorDoPacote`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/infraestrutura/sensores/DecodificadorDoPacote.ts#L27)
+  [`DecodificadorDoPacote`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/infraestrutura/sensores/DecodificadorDoPacote.ts#L27)
   converte os bytes do firmware em medições. A conversão é testada com os pacotes de exemplo do README do firmware.
 
 ### 2.11 Injeção de dependência + Composition Root
@@ -434,7 +434,7 @@ mesma fachada, e por isso uma planta **nunca mostra um status diferente** na est
 **Problema:** React Native não tem um contêiner de injeção de dependência. Sem um lugar central, cada tela daria
 `new` em classes concretas.
 
-**Solução:** [`criarContainer`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/composicao/criarContainer.ts#L53)
+**Solução:** [`criarContainer`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/composicao/criarContainer.ts#L53)
 é o **único** lugar que instancia as classes concretas e as injeta **pelo construtor** dos casos de uso, que
 recebem só portas:
 
@@ -444,7 +444,7 @@ avaliarLeitura: new AvaliarLeitura(plantas, sensor, notificador, avisos, relogio
 ```
 
 O container chega às telas pelo contexto React
-[`ProvedorDoAplicativo` / `useAplicativo`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/apresentacao/contextos/ContextoDoAplicativo.tsx#L35),
+[`ProvedorDoAplicativo` / `useAplicativo`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/apresentacao/contextos/ContextoDoAplicativo.tsx#L35),
 que também aceita um container **injetado**. É assim que os testes de tela rodam com fakes
 (`criarContainerDeTeste` em `testes/apoio/fakes.ts`), sem Bluetooth nem AsyncStorage. Cada ação da pessoa é
 uma classe de caso de uso com um método `executar` (`CadastrarPlanta`, `RegistrarRega`, `ExcluirPlanta`...), o
@@ -470,11 +470,11 @@ implementação. Alguns mudaram de forma ao longo das sprints:
 
 | Artefato | Onde |
 | --- | --- |
-| **App Android** (APK) | [Release v1.0.0](https://github.com/ES2-UFPI/FitoSfera/releases/tag/v1.0.0) |
-| **Código-fonte do app** (TypeScript) | [`app/`](https://github.com/ES2-UFPI/FitoSfera/tree/v1.0.0/app) (rotas) e [`src/`](https://github.com/ES2-UFPI/FitoSfera/tree/v1.0.0/src) (camadas) |
-| **Firmware do sensor** (C++/Arduino, PlatformIO) | [`firmware/`](https://github.com/ES2-UFPI/FitoSfera/tree/v1.0.0/firmware), com contrato BLE e guia de montagem |
-| **Catálogo de espécies** | 33 espécies, com faixas de dia e de noite, meta diária de luz, rega, dificuldade e ciclo até a colheita ([`catalogo-plantas.json`](https://github.com/ES2-UFPI/FitoSfera/blob/v1.0.0/src/infraestrutura/catalogo/catalogo-plantas.json)) |
-| **Testes automatizados** | [`testes/`](https://github.com/ES2-UFPI/FitoSfera/tree/v1.0.0/testes): mais de 1.200 testes de unidade e de tela, rodados no CI a cada pull request |
+| **App Android** (APK) | [Release v1.0.0](https://github.com/lucasvilari/FitoSfera/releases/tag/v1.0.0) |
+| **Código-fonte do app** (TypeScript) | [`app/`](https://github.com/lucasvilari/FitoSfera/tree/v1.0.0/app) (rotas) e [`src/`](https://github.com/lucasvilari/FitoSfera/tree/v1.0.0/src) (camadas) |
+| **Firmware do sensor** (C++/Arduino, PlatformIO) | [`firmware/`](https://github.com/lucasvilari/FitoSfera/tree/v1.0.0/firmware), com contrato BLE e guia de montagem |
+| **Catálogo de espécies** | 33 espécies, com faixas de dia e de noite, meta diária de luz, rega, dificuldade e ciclo até a colheita ([`catalogo-plantas.json`](https://github.com/lucasvilari/FitoSfera/blob/v1.0.0/src/infraestrutura/catalogo/catalogo-plantas.json)) |
+| **Testes automatizados** | [`testes/`](https://github.com/lucasvilari/FitoSfera/tree/v1.0.0/testes): mais de 1.200 testes de unidade e de tela, rodados no CI a cada pull request |
 | **Documentação** | Esta wiki, o `README.md`, o `CONTRIBUTING.md` e os READMEs de `catalogo`, `persistencia`, `sensores`, `notificacoes` e `firmware` |
 
 **Funcionalidades** (histórias do [Product Backlog](https://github.com/orgs/ES2-UFPI/projects/119)):
